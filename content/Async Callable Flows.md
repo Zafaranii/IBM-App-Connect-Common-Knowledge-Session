@@ -18,9 +18,9 @@ Same concept as [[Callable Flows]], but the caller **does not wait**. It fires t
 
 ## The Two Nodes
 
-| Node | Role |
-|------|------|
-| `CallableFlowAsyncInvoke` | Fires and forgets — doesn't wait |
+| Node                        | Role                                                              |
+| --------------------------- | ----------------------------------------------------------------- |
+| `CallableFlowAsyncInvoke`   | Fires and forgets — doesn't wait                                  |
 | `CallableFlowAsyncResponse` | Receives the result in a separate flow, matched by correlation ID |
 
 ---
@@ -69,10 +69,10 @@ HTTP Input
     │
     ▼
 [HTTP Reply]  ← returns 200 BEFORE the called flow finishes
-    
-    
+
+
     (Meanwhile, in a separate flow...)
-    
+
 [CallableFlowAsyncResponse]  ← receives result when done
     │
     ▼
@@ -83,13 +83,13 @@ HTTP Input
 
 ## Sync vs Async — When to Choose
 
-| | [[Callable Flows]] (Sync) | Async Callable Flows |
-|--|--------------------------|----------------------|
-| Caller waits? | ✅ Yes | ❌ No |
-| Response available immediately? | ✅ Yes | ❌ Comes back later |
-| HTTP reply with result? | ✅ Yes | Needs separate response flow |
-| Use for | Short operations, need result now | Long jobs, fire-and-forget |
-| Correlation needed? | ❌ | ✅ ACE handles it automatically |
+|                                 | [[Callable Flows]] (Sync)         | Async Callable Flows            |
+| ------------------------------- | --------------------------------- | ------------------------------- |
+| Caller waits?                   | ✅ Yes                            | ❌ No                           |
+| Response available immediately? | ✅ Yes                            | ❌ Comes back later             |
+| HTTP reply with result?         | ✅ Yes                            | Needs separate response flow    |
+| Use for                         | Short operations, need result now | Long jobs, fire-and-forget      |
+| Correlation needed?             | ❌                                | ✅ ACE handles it automatically |
 
 ---
 

@@ -54,14 +54,14 @@ END MODULE;
 
 ## Subflow vs Callable Flow
 
-| | Subflow | [[Callable Flows]] |
-|--|---------|----------------|
-| File type | `.subflow` | `.msgflow` |
-| Runs in | Same thread | Same or different app |
-| Transaction | Shared | Shared (sync) |
-| Overhead | None (inline) | Small coordination cost |
-| Reusable across apps? | ❌ Same app only | ✅ Across applications |
-| Use when | Common output logic | Modular service design |
+|                       | Subflow             | [[Callable Flows]]      |
+| --------------------- | ------------------- | ----------------------- |
+| File type             | `.subflow`          | `.msgflow`              |
+| Runs in               | Same thread         | Same or different app   |
+| Transaction           | Shared              | Shared (sync)           |
+| Overhead              | None (inline)       | Small coordination cost |
+| Reusable across apps? | ❌ Same app only    | ✅ Across applications  |
+| Use when              | Common output logic | Modular service design  |
 
 ---
 

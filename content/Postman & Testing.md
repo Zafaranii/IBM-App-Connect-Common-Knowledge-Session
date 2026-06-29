@@ -50,6 +50,7 @@ Organise your Postman collection to mirror these notes:
 ## The Request Body
 
 Use the [[Sample Message]] XML for all flows. Set:
+
 - **Method:** POST
 - **Content-Type:** `application/xml`
 - **Body:** Raw → XML
@@ -57,6 +58,7 @@ Use the [[Sample Message]] XML for all flows. Set:
 ### Variants to Test Edge Cases
 
 **Happy path:**
+
 ```xml
 <OrderRequest>
     <Header><Channel>ONLINE</Channel></Header>
@@ -72,21 +74,25 @@ Use the [[Sample Message]] XML for all flows. Set:
 ```
 
 **Trigger Filter TRUE (OrderValue > 10000):**
+
 ```xml
 <Order><OrderValue>15000</OrderValue></Order>
 ```
 
 **Trigger ErrorHandling THROW (OrderValue = 0):**
+
 ```xml
 <Order><OrderValue>0</OrderValue></Order>
 ```
 
 **Trigger RouteToLabel 'AddTree' (OrderValue > 50):**
+
 ```xml
 <Order><OrderValue>100</OrderValue></Order>
 ```
 
 **Trigger OFFLINE callable flow:**
+
 ```xml
 <Header><Channel>OFFLINE</Channel></Header>
 ```
@@ -132,12 +138,12 @@ Export your environment too (`ACE-Local.postman_environment.json`) and link both
 
 Set these in a Postman Environment so you don't hardcode values:
 
-| Variable | Value |
-|----------|-------|
-| `base_url` | `http://localhost:7800` |
-| `channel` | `ONLINE` |
-| `customer_type` | `PREMIUM` |
-| `order_value` | `80` |
+| Variable        | Value                   |
+| --------------- | ----------------------- |
+| `base_url`      | `http://localhost:7800` |
+| `channel`       | `ONLINE`                |
+| `customer_type` | `PREMIUM`               |
+| `order_value`   | `80`                    |
 
 Then in your request body use `{{order_value}}` etc.
 
@@ -145,14 +151,14 @@ Then in your request body use `{{order_value}}` etc.
 
 ## Checking Results
 
-| Flow | What to look for |
-|------|-----------------|
-| [[Compute Node]] | Response body is JSON with `BackendOrderRequest` |
-| [[Filter Node]] | Different response bodies on true vs false paths |
-| [[Error Handling]] | Status `400` + `ERROR` status in body on bad input |
-| [[Routing Nodes]] | Response contains `config` field from `Environment` |
-| [[Callable Flows]] | `OrderType` is `Online` or `Offline` based on `Channel` |
-| [[Async Callable Flows]] | HTTP 200 immediately, check ACE logs for async result |
+| Flow                     | What to look for                                        |
+| ------------------------ | ------------------------------------------------------- |
+| [[Compute Node]]         | Response body is JSON with `BackendOrderRequest`        |
+| [[Filter Node]]          | Different response bodies on true vs false paths        |
+| [[Error Handling]]       | Status `400` + `ERROR` status in body on bad input      |
+| [[Routing Nodes]]        | Response contains `config` field from `Environment`     |
+| [[Callable Flows]]       | `OrderType` is `Online` or `Offline` based on `Channel` |
+| [[Async Callable Flows]] | HTTP 200 immediately, check ACE logs for async result   |
 
 ---
 

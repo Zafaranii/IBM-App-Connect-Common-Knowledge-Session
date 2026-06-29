@@ -48,13 +48,13 @@
 
 ## Key Fields Cheat Sheet
 
-| Field | Path | Used In |
-|-------|------|---------|
-| Channel | `OrderRequest.Header.Channel` | [[Callable Flows]], [[Async Callable Flows]], [[Routing Nodes]] |
-| CustomerId | `OrderRequest.Customer.CustomerId` | [[Compute Node]] (validation) |
-| CustomerType | `OrderRequest.Customer.CustomerType` | [[Compute Node]] (enrichment) |
-| OrderValue | `OrderRequest.Order.OrderValue` | [[Filter Node]], [[Routing Nodes]], [[Error Handling]] |
-| OrderId | `OrderRequest.Order.OrderId` | [[Compute Node]], [[Error Handling]] |
+| Field        | Path                                 | Used In                                                         |
+| ------------ | ------------------------------------ | --------------------------------------------------------------- |
+| Channel      | `OrderRequest.Header.Channel`        | [[Callable Flows]], [[Async Callable Flows]], [[Routing Nodes]] |
+| CustomerId   | `OrderRequest.Customer.CustomerId`   | [[Compute Node]] (validation)                                   |
+| CustomerType | `OrderRequest.Customer.CustomerType` | [[Compute Node]] (enrichment)                                   |
+| OrderValue   | `OrderRequest.Order.OrderValue`      | [[Filter Node]], [[Routing Nodes]], [[Error Handling]]          |
+| OrderId      | `OrderRequest.Order.OrderId`         | [[Compute Node]], [[Error Handling]]                            |
 
 ---
 

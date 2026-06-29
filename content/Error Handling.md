@@ -100,13 +100,13 @@ END MODULE;
 
 ## TryCatch Node vs EXIT HANDLER
 
-| | TryCatch Node | EXIT HANDLER |
-|--|---------------|-------------|
-| Scope | Multiple nodes in a flow | Single ESQL module |
-| Catches | Any exception from any node | SQL/runtime errors only |
-| Custom error message | Via `Environment.Variables` | Inline in handler |
-| HTTP status code | Set in Catch Compute | Set in same handler |
-| Use when | Flow-level error paths | Quick ESQL safety net |
+|                      | TryCatch Node               | EXIT HANDLER            |
+| -------------------- | --------------------------- | ----------------------- |
+| Scope                | Multiple nodes in a flow    | Single ESQL module      |
+| Catches              | Any exception from any node | SQL/runtime errors only |
+| Custom error message | Via `Environment.Variables` | Inline in handler       |
+| HTTP status code     | Set in Catch Compute        | Set in same handler     |
+| Use when             | Flow-level error paths      | Quick ESQL safety net   |
 
 ---
 

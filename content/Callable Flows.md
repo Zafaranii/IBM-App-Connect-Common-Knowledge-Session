@@ -9,11 +9,11 @@ Callable Flows let one flow **invoke another flow** by name — synchronously. T
 
 ## The Three Nodes
 
-| Node | Role |
-|------|------|
+| Node                 | Role                                            |
+| -------------------- | ----------------------------------------------- |
 | `CallableFlowInvoke` | The caller — invokes a named endpoint and waits |
-| `CallableInput` | The entry point in the called flow |
-| `CallableReply` | Returns the response back to the caller |
+| `CallableInput`      | The entry point in the called flow              |
+| `CallableReply`      | Returns the response back to the caller         |
 
 ---
 
@@ -112,10 +112,10 @@ HTTP Input
 
 ## Key Properties on CallableFlowInvoke
 
-| Property | What it does |
-|----------|-------------|
-| `targetApplication` | Which ACE application hosts the called flow |
-| `targetEndpointName` | Which `CallableInput` node to invoke |
+| Property             | What it does                                |
+| -------------------- | ------------------------------------------- |
+| `targetApplication`  | Which ACE application hosts the called flow |
+| `targetEndpointName` | Which `CallableInput` node to invoke        |
 
 Both can be set dynamically via `OutputLocalEnvironment` (as shown above) or statically in the node's properties panel.
 

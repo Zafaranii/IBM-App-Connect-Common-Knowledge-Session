@@ -9,6 +9,7 @@ The Filter Node is a bouncer. It reads the message, makes a TRUE/FALSE decision,
 ## How It Works
 
 Three output terminals:
+
 - **true** → condition was `TRUE`
 - **false** → condition was `FALSE`
 - **unknown** → condition returned `NULL` (field missing or null)
@@ -68,12 +69,12 @@ END MODULE;
 
 ## Filter Node vs Compute Node for Routing
 
-| | Filter Node | Compute Node |
-|--|-------------|--------------|
-| Modifies message? | ❌ Never | ✅ Can |
-| Performance | ⚡ Lighter | Slightly heavier |
-| Multiple terminals | true / false / unknown | Any via `Propagate` |
-| Use when | Simple condition | Complex logic + routing |
+|                    | Filter Node            | Compute Node            |
+| ------------------ | ---------------------- | ----------------------- |
+| Modifies message?  | ❌ Never               | ✅ Can                  |
+| Performance        | ⚡ Lighter             | Slightly heavier        |
+| Multiple terminals | true / false / unknown | Any via `Propagate`     |
+| Use when           | Simple condition       | Complex logic + routing |
 
 ---
 

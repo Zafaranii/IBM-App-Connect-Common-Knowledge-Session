@@ -10,17 +10,17 @@
 
 Every note here maps to one thing we built during the session. They're all connected — follow the links and the graph will make sense.
 
-| Note | What it covers |
-|------|---------------|
-| [[Compute Node]] | Transform, enrich, validate messages |
-| [[Filter Node]] | Route messages without touching them |
-| [[Error Handling]] | TryCatch + THROW + SQLSTATE tricks |
-| [[Routing Nodes]] | RouteToLabel, FlowOrder, Label |
-| [[Subflow]] | Reusable inline components |
-| [[Callable Flows]] | Sync modular flow invocation |
-| [[Async Callable Flows]] | Fire-and-forget processing |
-| [[Sample Message]] | The XML we used across every flow |
-| [[Postman & Testing]] | How to test all of this |
+| Note                     | What it covers                       |
+| ------------------------ | ------------------------------------ |
+| [[Compute Node]]         | Transform, enrich, validate messages |
+| [[Filter Node]]          | Route messages without touching them |
+| [[Error Handling]]       | TryCatch + THROW + SQLSTATE tricks   |
+| [[Routing Nodes]]        | RouteToLabel, FlowOrder, Label       |
+| [[Subflow]]              | Reusable inline components           |
+| [[Callable Flows]]       | Sync modular flow invocation         |
+| [[Async Callable Flows]] | Fire-and-forget processing           |
+| [[Sample Message]]       | The XML we used across every flow    |
+| [[Postman & Testing]]    | How to test all of this              |
 
 ---
 
@@ -29,6 +29,7 @@ Every note here maps to one thing we built during the session. They're all conne
 Every flow in this session processed the same `OrderRequest` XML. See [[Sample Message]] for the full body.
 
 Key fields you'll keep seeing:
+
 - `OrderRequest.Header.Channel` → `ONLINE` or `OFFLINE`
 - `OrderRequest.Customer.CustomerType` → `PREMIUM` or not
 - `OrderRequest.Order.OrderValue` → drives routing & filtering
@@ -53,12 +54,12 @@ HTTP Input
 
 ## ⚙️ Environment Info
 
-| Property | Value |
-|----------|-------|
+| Property           | Value         |
+| ------------------ | ------------- |
 | Integration Server | `TEST_SERVER` |
-| Queue Manager | `ACEQM` |
-| Message Domain | `XMLNSC` |
-| Application | `Session` |
+| Queue Manager      | `ACEQM`       |
+| Message Domain     | `XMLNSC`      |
+| Application        | `Session`     |
 
 ---
 

@@ -41,6 +41,7 @@ END MODULE;
 ```
 
 > **Two routing approaches shown here:**
+>
 > - `PROPAGATE TO LABEL` jumps directly from ESQL — no RouteToLabel node needed
 > - Setting `RouterList.DestinationData[1].labelName` and wiring a RouteToLabel node — more visual, shows up clearly in the flow diagram
 
@@ -126,10 +127,10 @@ The simplest node in ACE. Message goes in, message comes out. No processing.
 
 ## Environment vs LocalEnvironment
 
-| | `Environment` | `OutputLocalEnvironment` |
-|--|---------------|------------------------|
-| Scope | Entire flow lifetime | Current node to next node |
-| Use for | Shared state across nodes | Routing decisions, HTTP status |
+|         | `Environment`                  | `OutputLocalEnvironment`                  |
+| ------- | ------------------------------ | ----------------------------------------- |
+| Scope   | Entire flow lifetime           | Current node to next node                 |
+| Use for | Shared state across nodes      | Routing decisions, HTTP status            |
 | Example | `Environment.variables.config` | `RouterList.DestinationData[1].labelName` |
 
 ---
